@@ -13,6 +13,28 @@ Complex evaluate(const std::vector<Complex>& coefficients, Complex z) {
         value = value * z + coefficient;
     return value;
 }
+
+Complex denominatorForRoot(const std::vector<Complex>& roots, std::size_t index) {
+    Complex denominator = 1.0;
+    for (std::size_t j = 0; j < roots.size(); ++j) {
+        if (index != j)
+            denominator *= roots[index] - roots[j];
+    }
+    return denominator;
+}
+
+bool calculateNextRoot(const std::vector<Complex>& coefficients,
+                       const std::vector<Complex>& roots,
+                       std::size_t index,
+                       Complex& nextRoot) {
+    const Complex denominator = denominatorForRoot(roots, index);
+    if (std::abs(denominator) < 1e-24)
+        return false;
+
+    const Complex correction = evaluate(coefficients, roots[index]) / denominator;
+    nextRoot = roots[index] - correction;
+    return true;
+}
 }
 
 StabilityResult StabilityAnalyzer::analyze(double a1, double a2, int delay) {
@@ -51,22 +73,13 @@ StabilityResult StabilityAnalyzer::analyze(double a1, double a2, int delay) {
     constexpr int maxIterations = 3000;
     constexpr double tolerance = 1e-12;
     for (int iteration = 0; iteration < maxIterations; ++iteration) {
-        std::vector<Complex> nextRoots = roots;
+        std::vector nextRoots = roots;
         double largestChange = 0.0;
         for (int i = 0; i < degree; ++i) {
-            Complex denominator = 1.0;
-            for (int j = 0; j < degree; ++j) {
-                if (i != j)
-                    denominator *= roots[static_cast<std::size_t>(i)] -
-                                  roots[static_cast<std::size_t>(j)];
-            }
-            if (std::abs(denominator) < 1e-24) continue;
-            const Complex correction =
-                evaluate(coefficients, roots[static_cast<std::size_t>(i)]) /
-                denominator;
-            nextRoots[static_cast<std::size_t>(i)] =
-                roots[static_cast<std::size_t>(i)] - correction;
-            largestChange = std::max(largestChange, std::abs(correction));
+            const auto index = static_cast<std::size_t>(i);
+            if (calculateNextRoot(coefficients, roots, index, nextRoots[index]))
+                largestChange = std::max(
+                    largestChange, std::abs(roots[index] - nextRoots[index]));
         }
         roots.swap(nextRoots);
         if (largestChange < tolerance) {
