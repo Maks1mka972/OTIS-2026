@@ -52,7 +52,7 @@ StabilityResult StabilityAnalyzer::analyze(double a1, double a2, int delay) {
     // If a2=0, the polynomial factors as z^delay * (z-a1).
     // Handle the repeated zero roots exactly instead of relying on iteration.
     if (a2 == 0.0) {
-        std::vector<Complex> roots(static_cast<std::size_t>(degree), Complex{});
+        std::vector roots(static_cast<std::size_t>(degree), Complex{});
         roots[0] = a1;
         const bool stable = std::all_of(roots.begin(), roots.end(),
             [](const Complex& root) { return std::abs(root) < 1.0 - 1e-10; });
