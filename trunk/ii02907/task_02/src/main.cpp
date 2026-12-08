@@ -13,6 +13,12 @@
 #include <string>
 
 namespace {
+class CsvFileCreationError final : public std::runtime_error {
+public:
+    explicit CsvFileCreationError(const std::string& filename)
+        : std::runtime_error("Cannot create file: " + filename) {}
+};
+
 std::string inputName(InputType type) {
     switch (type) {
         case InputType::Constant: return "constant";
@@ -24,7 +30,7 @@ std::string inputName(InputType type) {
 
 void saveCsv(const std::string& filename, const std::vector<Sample>& samples) {
     std::ofstream out(filename);
-    if (!out) throw std::runtime_error("Cannot create file: " + filename);
+    if (!out) throw CsvFileCreationError(filename);
     out << "step,tau,u,y\n" << std::setprecision(12);
     for (const auto& sample : samples)
         out << sample.step << ',' << sample.time << ','
