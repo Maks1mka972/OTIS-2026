@@ -1,6 +1,6 @@
 @echo off
 setlocal
-set "TASK_DIR=%~dp0"
+set "TASK_DIR=%~dp0."
 set "BUILD_DIR=%TASK_DIR%build"
 set "COVERAGE_DIR=%TASK_DIR%coverage_report"
 

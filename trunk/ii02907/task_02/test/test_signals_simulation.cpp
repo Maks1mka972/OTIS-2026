@@ -44,7 +44,7 @@ TEST_P(SimulationParameterizedTest, ProducesExpectedFinalValueForInputDataset) {
 INSTANTIATE_TEST_SUITE_P(
     StepCalculation, SimulationParameterizedTest,
     ::testing::Values(
-        SimulationCase{0.0, 1.0, 2.0, 3, 6.0},
+        SimulationCase{0.0, 1.0, 2.0, 3, 2.0},
         SimulationCase{0.5, 1.0, 2.0, 3, 3.5},
         SimulationCase{0.2, 0.5, 4.0, 2, 2.4},
         SimulationCase{0.8, 0.0, 3.0, 3, 0.0}));
