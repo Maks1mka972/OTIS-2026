@@ -1,8 +1,8 @@
 @echo off
 setlocal
-set "TASK_DIR=%~dp0."
-set "BUILD_DIR=%TASK_DIR%build"
-set "COVERAGE_DIR=%TASK_DIR%coverage_report"
+for %%I in ("%~dp0.") do set "TASK_DIR=%%~fI"
+set "BUILD_DIR=%TASK_DIR%\build"
+set "COVERAGE_DIR=%TASK_DIR%\coverage_report"
 
 echo ==========================================
 echo OTIS Lab 2 - configure, build, test, cover
@@ -54,7 +54,7 @@ if errorlevel 1 (
 )
 
 cd /d "%TASK_DIR%"
-python -m gcovr --root . --filter "src/" --exclude "test/" --html-details "coverage_report/index.html" --print-summary
+python -m gcovr --root .. --filter ".*(InputSignal|Simulation|StabilityAnalyzer|Model15|Model27|Model39)\.cpp$" --exclude ".*test/.*" --html-details "coverage_report/index.html" --print-summary
 if errorlevel 1 exit /b 1
 
 echo.
