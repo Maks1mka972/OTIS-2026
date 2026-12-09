@@ -12,7 +12,8 @@
 <br><br><br>
 
 <p align="right">Выполнил:</p>
-<p align="right">Студент 2 курса группы ИИ-29</p>
+<p align="right">Студент 2 курса</p>
+<p align="right">группы ИИ-29</p>
 <p align="right">Евтеев М. Е.</p>
 <p align="right">Проверил:</p>
 <p align="right">Дворанинович Д. А.</p>
