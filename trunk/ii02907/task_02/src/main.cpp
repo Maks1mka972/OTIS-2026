@@ -75,12 +75,17 @@ int main() {
         constexpr double dt = 0.1;
         constexpr double amplitude = 1.0;
 
-        Model15 model15(0.55, 0.20, 0.35, 2);
+        constexpr double model15A1 = 0.55;
+        constexpr double model15A2 = 0.20;
+        constexpr double model15B = 0.35;
+        constexpr int model15Delay = 2;
+
+        Model15 model15(model15A1, model15A2, model15B, model15Delay);
         Model27 model27(0.75, 0.40, 0.20);
         Model39 model39(0.80);
 
         const auto stability = StabilityAnalyzer::analyze(
-            model15.a1(), model15.a2(), model15.delay());
+            model15A1, model15A2, model15Delay);
         std::cout << "Model 1.5 characteristic roots (Z-plane):\n";
         for (const auto& root : stability.roots)
             std::cout << "  " << root << " |z|=" << std::abs(root) << '\n';
